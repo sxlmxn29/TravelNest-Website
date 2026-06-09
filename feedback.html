@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback - TravelNest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="icon" type="image/png" href="assets/icons/favicon-96x96.png" sizes="96x96" />
+  <link rel="shortcut icon" href="/travelnest/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/travelnest/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="TravelNest" />
+  <link rel="manifest" href="/travelnest/site.webmanifest" />
+</head>
+<body>
+  <div id="header"></div>
+
+  <section class="hero" style="padding:50px 20px;">
+    <h1 style="font-size:36px;">Feedback & Contact</h1>
+    <p>We'd love to hear from you</p>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width:700px;">
+      <form id="feedbackForm" style="background:white;padding:30px;border-radius:12px;border:1px solid #eee;">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" required>
+          <div class="error-msg" id="nameError"></div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" required>
+          <div class="error-msg" id="emailError"></div>
+        </div>
+        <div class="form-group">
+          <label for="topic">Topic</label>
+          <select id="topic">
+            <option>General Feedback</option>
+            <option>Bug Report</option>
+            <option>Feature Request</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" required minlength="10"></textarea>
+          <div class="error-msg" id="messageError"></div>
+        </div>
+        <button type="submit" class="btn btn-purple" style="width:100%;">Send Feedback</button>
+        <div class="success-msg" id="successMsg" style="display:none;">
+          Thanks! Your feedback has been received.
+        </div>
+      </form>
+
+      <h2 class="section-title" style="margin-top:60px;">Frequently Asked Questions</h2>
+      <div id="faqList"></div>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    buildHeader("feedback.html");
+    buildFooter();
+
+    // Form validation
+    document.getElementById("feedbackForm").onsubmit = function (e) {
+      e.preventDefault();
+      var ok = true;
+      var name = document.getElementById("name").value.trim();
+      var email = document.getElementById("email").value.trim();
+      var message = document.getElementById("message").value.trim();
+
+      // Reset errors
+      document.getElementById("nameError").textContent = "";
+      document.getElementById("emailError").textContent = "";
+      document.getElementById("messageError").textContent = "";
+
+      if (name.length < 2) {
+        document.getElementById("nameError").textContent = "Please enter your name.";
+        ok = false;
+      }
+      // Simple email check
+      if (email.indexOf("@") === -1 || email.indexOf(".") === -1) {
+        document.getElementById("emailError").textContent = "Please enter a valid email.";
+        ok = false;
+      }
+      if (message.length < 10) {
+        document.getElementById("messageError").textContent = "Message should be at least 10 characters.";
+        ok = false;
+      }
+
+      if (ok) {
+        // Save to localStorage
+        var fb = loadData("travelnest_feedback", []);
+        fb.push({ name: name, email: email, message: message, date: new Date().toLocaleString() });
+        saveData("travelnest_feedback", fb);
+
+        document.getElementById("successMsg").style.display = "block";
+        document.getElementById("feedbackForm").reset();
+        setTimeout(function () {
+          document.getElementById("successMsg").style.display = "none";
+        }, 4000);
+      }
+    };
+
+    // FAQ accordion
+    var faqs = [
+      { q: "Is TravelNest free to use?", a: "Yes! Browsing destinations and using planning tools is completely free." },
+      { q: "How accurate are the cost estimates?", a: "Our costs are based on average travel prices and should be used as a guide. Actual prices may vary by season and provider." },
+      { q: "Can I save my trips?", a: "Yes — saved trips and wishlists are stored in your browser so you can come back to them later." },
+      { q: "Do you sell flights or hotels?", a: "No, TravelNest is a planning tool. Use your favourite booking site to make reservations." },
+      { q: "How can I report a problem?", a: "Use the feedback form on this page — we read every message!" }
+    ];
+
+    var faqHtml = "";
+    for (var i = 0; i < faqs.length; i++) {
+      faqHtml += '<div class="faq-item">'
+        + '<div class="faq-q" onclick="this.parentElement.classList.toggle(\'open\')">'
+        +   '<span>' + faqs[i].q + '</span><span>+</span>'
+        + '</div>'
+        + '<div class="faq-a">' + faqs[i].a + '</div>'
+      + '</div>';
+    }
+    document.getElementById("faqList").innerHTML = faqHtml;
+  </script>
+</body>
+</html>

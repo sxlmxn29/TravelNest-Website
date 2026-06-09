@@ -1,0 +1,542 @@
+/* TravelNest - Simple styles for a first-year student project */
+
+/* ---------- Reset & base ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  color: #222;
+  background: #fff;
+  line-height: 1.5;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed, #db2777);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Pushes logo to left, nav items to right */
+  height: 70px;                   /* Fixes the header total vertical space */
+  padding: 0 20px;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;                       /* Clean layout gap between icon and typography */
+  white-space: nowrap;             /* Prevents text breaking onto a new row */
+}
+
+.logo-img {
+  height: 38px;                  /* Constrains structural height inside navbar */
+  width: auto;                   /* Scales structural width automatically */
+  object-fit: contain;           /* Eliminates any stretching distortion */
+  display: block;
+}
+
+.logo-icon { font-size: 22px; display: inline-block; transform: rotate(-15deg); }
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list a {
+  display: block;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.nav-list a:hover { background: rgba(255,255,255,0.15); }
+.nav-list a.active { background: white; color: #6d28d9; font-weight: 600; }
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed, #db2777);
+  color: white;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 48px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.hero p {
+  font-size: 18px;
+  max-width: 600px;
+  margin: 0 auto 32px;
+  opacity: 0.95;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.2s, transform 0.1s;
+  font-family: inherit;
+}
+
+.btn:hover { opacity: 0.9; }
+.btn:active { transform: scale(0.98); }
+
+.btn-primary { background: white; color: #6d28d9; }
+.btn-outline { background: transparent; color: white; border: 2px solid white; }
+.btn-purple {
+  background: linear-gradient(90deg, #4f46e5, #7c3aed);
+  color: white;
+}
+
+/* ---------- Sections ---------- */
+.section { padding: 60px 0; }
+.section-alt { background: #f8f8fb; }
+
+.section-title {
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: #666;
+  margin-bottom: 40px;
+}
+
+/* ---------- Quote box ---------- */
+.quote-box {
+  background: linear-gradient(135deg, #ede9fe, #fce7f3);
+  border-radius: 12px;
+  padding: 30px;
+  text-align: center;
+  margin: 30px auto;
+  max-width: 700px;
+}
+
+.quote-box p {
+  font-style: italic;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.quote-box span { color: #6d28d9; font-weight: 600; }
+
+/* ---------- Destination of the day ---------- */
+.featured-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.featured-card img { height: 100%; object-fit: cover; min-height: 300px; }
+
+.featured-card .info { padding: 30px; }
+
+.featured-card h3 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.featured-card .country {
+  color: #6d28d9;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+/* ---------- Plan cards grid ---------- */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.plan-card {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid #eee;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.plan-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+
+.plan-card .icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.plan-card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.plan-card p { color: #666; margin-bottom: 18px; }
+
+/* ---------- Explore page ---------- */
+.filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.filters input, .filters select {
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.filters input { flex: 1; min-width: 200px; }
+
+.dest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.dest-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #eee;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dest-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+
+.dest-card img { height: 200px; object-fit: cover; width: 100%; }
+
+.dest-card .body { padding: 18px; }
+.dest-card h3 { font-size: 18px; margin-bottom: 4px; }
+.dest-card .country { color: #666; font-size: 14px; margin-bottom: 10px; }
+.dest-card p { font-size: 14px; color: #555; margin-bottom: 14px; }
+
+.budget-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.budget-LOW { background: #d1fae5; color: #065f46; }
+.budget-MEDIUM { background: #fef3c7; color: #92400e; }
+.budget-HIGH { background: #fee2e2; color: #991b1b; }
+
+/* ---------- Modal ---------- */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay.show { display: flex; }
+
+.modal {
+  background: white;
+  border-radius: 12px;
+  max-width: 800px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.modal img { width: 100%; height: 280px; object-fit: cover; }
+.modal .body { padding: 24px; }
+.modal h2 { font-size: 26px; margin-bottom: 6px; }
+.modal .country { color: #6d28d9; font-weight: 600; margin-bottom: 14px; }
+
+.modal h3 { font-size: 18px; margin: 20px 0 10px; }
+
+.cost-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.cost-table th, .cost-table td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.cost-table th { background: #f8f8fb; font-weight: 600; }
+
+ul.attractions { list-style: none; padding: 0; }
+ul.attractions li {
+  padding: 6px 0;
+  padding-left: 20px;
+  position: relative;
+}
+ul.attractions li::before {
+  content: "•";
+  color: #7c3aed;
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+/* ---------- Forms / inputs ---------- */
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+}
+.form-group textarea { min-height: 100px; resize: vertical; }
+
+.error-msg { color: #c00; font-size: 13px; margin-top: 6px; }
+.success-msg {
+  background: #d1fae5;
+  color: #065f46;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+/* ---------- Budget planner ---------- */
+.result-box {
+  background: linear-gradient(135deg, #ede9fe, #fce7f3);
+  padding: 24px;
+  border-radius: 12px;
+  margin-top: 20px;
+  text-align: center;
+}
+.result-box .total { font-size: 36px; font-weight: 800; color: #6d28d9; }
+
+.progress {
+  background: #eee;
+  height: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 14px;
+}
+.progress-bar {
+  background: linear-gradient(90deg, #4f46e5, #db2777);
+  height: 100%;
+  width: 0%;
+  transition: width 0.6s;
+}
+
+/* ---------- FAQ ---------- */
+.faq-item {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.faq-q {
+  padding: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.faq-a {
+  padding: 0 16px 16px;
+  display: none;
+  color: #555;
+}
+.faq-item.open .faq-a { display: block; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: #1a1530;
+  color: #cbd1de;
+  padding: 50px 0 20px;
+  margin-top: 60px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+}
+
+.site-footer h4 { color: white; margin-bottom: 14px; font-size: 16px; }
+
+/* Injected container properties for your new footer logo layout */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;            /* Aligns layout spacing with header components */
+  color: white;
+  font-size: 16px;
+  margin-bottom: 14px;
+}
+
+/* Custom dimensions configuration for your footer graphic asset */
+.footer-logo-img {
+  height: 32px;         /* Proportional structural vertical threshold */
+  width: auto;
+  object-fit: contain;  /* Restricts structural warping scales */
+  display: block;
+}
+
+.site-footer ul { list-style: none; }
+.site-footer li { margin-bottom: 8px; font-size: 14px; }
+.site-footer li a:hover { color: white; }
+
+.newsletter-form { display: flex; gap: 8px; margin-top: 10px; }
+.newsletter-form input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #333;
+  background: rgba(255,255,255,0.05);
+  color: white;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #333;
+  margin-top: 30px;
+  padding-top: 20px;
+  font-size: 13px;
+}
+
+/* ---------- Travel mood buttons ---------- */
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-bottom: 30px;
+}
+.mood-btn {
+  padding: 24px;
+  border: 2px solid #eee;
+  background: white;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.mood-btn:hover { border-color: #7c3aed; transform: translateY(-2px); }
+.mood-btn.active {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: white;
+  border-color: transparent;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  .menu-btn { display: block; }
+  .nav-list {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed, #db2777);
+    flex-direction: column;
+    padding: 12px;
+    gap: 4px;
+  }
+  .nav-list.show { display: flex; }
+  .hero h1 { font-size: 34px; }
+  .featured-card { grid-template-columns: 1fr; }
+}

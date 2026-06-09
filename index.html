@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelNest - Discover Your Next Adventure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="icon" type="image/png" href="assets/icons/favicon-96x96.png" sizes="96x96" />
+  <link rel="shortcut icon" href="/travelnest/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/travelnest/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="TravelNest" />
+  <link rel="manifest" href="/travelnest/site.webmanifest" />
+</head>
+<body>
+  <div id="header"></div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Discover Your Next Adventure</h1>
+    <p>Explore breathtaking destinations, plan your perfect trip, and create memories that last a lifetime.</p>
+    <div class="hero-buttons">
+      <a href="explore.html" class="btn btn-primary">Explore Destinations</a>
+      <a href="budget-planner.html" class="btn btn-outline">Plan Your Budget</a>
+    </div>
+  </section>
+
+  <!-- Travel quote -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Travel Inspiration</h2>
+      <div class="quote-box" id="quoteBox">
+        <p id="quoteText">"Loading..."</p>
+        <span id="quoteAuthor">—</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Destination of the Day -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">Destination of the Day</h2>
+      <p class="section-subtitle">A new place to inspire you each day</p>
+      <div id="dotd"></div>
+    </div>
+  </section>
+
+  <!-- Plan cards -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Plan Your Perfect Trip</h2>
+      <div class="cards-grid">
+        <div class="plan-card">
+          <div class="icon">🌍</div>
+          <h3>Explore Destinations</h3>
+          <p>Browse and discover amazing places around the world.</p>
+          <a href="explore.html" class="btn btn-purple">Explore Now</a>
+        </div>
+        <div class="plan-card">
+          <div class="icon">💰</div>
+          <h3>Budget Planner</h3>
+          <p>Plan your trip costs with our easy calculator.</p>
+          <a href="budget-planner.html" class="btn btn-purple">Plan Budget</a>
+        </div>
+        <div class="plan-card">
+          <div class="icon">🎲</div>
+          <h3>Random Trip</h3>
+          <p>Feeling adventurous? Get a surprise destination!</p>
+          <a href="random-trip.html" class="btn btn-purple">Surprise Me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+  <div class="modal-overlay" id="modalOverlay" onclick="if(event.target.id==='modalOverlay')closeModal()"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    buildHeader("index.html");
+    buildFooter();
+
+    // Show a random quote, rotate every 8 seconds
+    function showQuote() {
+      var q = TRAVEL_QUOTES[Math.floor(Math.random() * TRAVEL_QUOTES.length)];
+      document.getElementById("quoteText").textContent = '"' + q.text + '"';
+      document.getElementById("quoteAuthor").textContent = "— " + q.author;
+    }
+    showQuote();
+    setInterval(showQuote, 8000);
+
+    // Destination of the day — pick based on today's date so it changes daily
+    var day = new Date().getDate();
+    var d = DESTINATIONS[day % DESTINATIONS.length];
+    document.getElementById("dotd").innerHTML =
+      '<div class="featured-card">'
+      + '<img src="' + d.image + '" alt="' + d.name + '">'
+      + '<div class="info">'
+      +   '<h3>' + d.name + '</h3>'
+      +   '<div class="country">' + d.country + ' • ' + d.continent + '</div>'
+      +   '<span class="budget-badge budget-' + d.budget + '">' + d.budget + ' BUDGET</span>'
+      +   '<p style="margin:14px 0;">' + d.description + '</p>'
+      +   '<button class="btn btn-purple" onclick="openModal(\'' + d.id + '\')">View Details</button>'
+      + '</div>'
+      + '</div>';
+  </script>
+</body>
+</html>

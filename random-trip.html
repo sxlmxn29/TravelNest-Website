@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Trip - TravelNest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="icon" type="image/png" href="assets/icons/favicon-96x96.png" sizes="96x96" />
+  <link rel="shortcut icon" href="/travelnest/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/travelnest/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="TravelNest" />
+  <link rel="manifest" href="/travelnest/site.webmanifest" />
+</head>
+<body>
+  <div id="header"></div>
+
+  <section class="hero" style="padding:50px 20px;">
+    <h1 style="font-size:36px;">🎲 Random Trip</h1>
+    <p>Let us surprise you with your next adventure!</p>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width:800px;text-align:center;">
+      <button class="btn btn-purple" style="font-size:18px;padding:16px 32px;" onclick="pickRandom()">Surprise Me!</button>
+
+      <div id="randomResult" style="margin-top:30px;"></div>
+
+      <h2 class="section-title" style="margin-top:60px;">Your Wishlist</h2>
+      <div id="wishlist" class="dest-grid"></div>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+  <div class="modal-overlay" id="modalOverlay" onclick="if(event.target.id==='modalOverlay')closeModal()"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    buildHeader("random-trip.html");
+    buildFooter();
+
+    function pickRandom() {
+      var d = DESTINATIONS[Math.floor(Math.random() * DESTINATIONS.length)];
+      document.getElementById("randomResult").innerHTML =
+        '<div class="featured-card" style="max-width:700px;margin:0 auto;">'
+        + '<img src="' + d.image + '" alt="' + d.name + '">'
+        + '<div class="info" style="text-align:left;">'
+        +   '<h3>' + d.name + '</h3>'
+        +   '<div class="country">' + d.country + ' • ' + d.continent + '</div>'
+        +   '<span class="budget-badge budget-' + d.budget + '">' + d.budget + '</span>'
+        +   '<p style="margin:14px 0;">' + d.description + '</p>'
+        +   '<button class="btn btn-purple" onclick="openModal(\'' + d.id + '\')">View Details</button> '
+        +   '<button class="btn" style="background:#fce7f3;color:#9d174d;" onclick="addToWishlist(\'' + d.id + '\')">♥ Add to Wishlist</button>'
+        + '</div>'
+        + '</div>';
+    }
+
+    function addToWishlist(id) {
+      var list = loadData("travelnest_wishlist", []);
+      if (list.indexOf(id) === -1) {
+        list.push(id);
+        saveData("travelnest_wishlist", list);
+        renderWishlist();
+        alert("Added to wishlist!");
+      } else {
+        alert("Already in wishlist!");
+      }
+    }
+
+    function removeFromWishlist(id) {
+      var list = loadData("travelnest_wishlist", []);
+      var index = list.indexOf(id);
+      if (index !== -1) list.splice(index, 1);
+      saveData("travelnest_wishlist", list);
+      renderWishlist();
+    }
+
+    function renderWishlist() {
+      var list = loadData("travelnest_wishlist", []);
+      var html = "";
+      if (list.length === 0) {
+        document.getElementById("wishlist").innerHTML =
+          '<p style="color:#666;grid-column:1/-1;">Your wishlist is empty. Add some places!</p>';
+        return;
+      }
+      for (var i = 0; i < list.length; i++) {
+        var d = null;
+        for (var j = 0; j < DESTINATIONS.length; j++) {
+          if (DESTINATIONS[j].id === list[i]) { d = DESTINATIONS[j]; break; }
+        }
+        if (!d) continue;
+        html += '<div class="dest-card">'
+          + '<img src="' + d.image + '" alt="' + d.name + '">'
+          + '<div class="body">'
+          +   '<h3>' + d.name + '</h3>'
+          +   '<div class="country">' + d.country + '</div>'
+          +   '<button class="btn" style="background:#fee;color:#c00;margin-top:10px;" onclick="removeFromWishlist(\'' + d.id + '\')">Remove</button>'
+          + '</div>'
+        + '</div>';
+      }
+      document.getElementById("wishlist").innerHTML = html;
+    }
+    renderWishlist();
+  </script>
+</body>
+</html>

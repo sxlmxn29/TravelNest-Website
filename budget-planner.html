@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budget Planner - TravelNest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="icon" type="image/png" href="assets/icons/favicon-96x96.png" sizes="96x96" />
+  <link rel="shortcut icon" href="/travelnest/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/travelnest/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="TravelNest" />
+  <link rel="manifest" href="/travelnest/site.webmanifest" />
+</head>
+<body>
+  <div id="header"></div>
+
+  <section class="hero" style="padding:50px 20px;">
+    <h1 style="font-size:36px;">Budget Planner</h1>
+    <p>Estimate your trip costs in seconds</p>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width:700px;">
+      <form id="budgetForm" style="background:white;padding:30px;border-radius:12px;border:1px solid #eee;">
+        <div class="form-group">
+          <label for="destination">Destination</label>
+          <select id="destination" required>
+            <option value="">Choose a destination</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="days">Number of Days</label>
+          <input type="number" id="days" min="1" max="365" value="7" required>
+        </div>
+        <div class="form-group">
+          <label for="travelers">Number of Travelers</label>
+          <input type="number" id="travelers" min="1" max="20" value="2" required>
+        </div>
+        <div class="form-group">
+          <label for="style">Travel Style</label>
+          <select id="style" required>
+            <option value="LOW">Budget (Low)</option>
+            <option value="MEDIUM" selected>Comfortable (Medium)</option>
+            <option value="HIGH">Luxury (High)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="myBudget">Your Budget ($) — optional</label>
+          <input type="number" id="myBudget" min="0" placeholder="e.g. 2000">
+        </div>
+        <button type="submit" class="btn btn-purple" style="width:100%;">Calculate Total</button>
+      </form>
+
+      <div class="result-box" id="resultBox" style="display:none;">
+        <p>Estimated Total Cost:</p>
+        <div class="total" id="totalCost">$0</div>
+        <p id="breakdown" style="margin-top:8px;color:#555;font-size:14px;"></p>
+        <div class="progress" id="progressWrap" style="display:none;">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <p id="progressMsg" style="margin-top:10px;font-weight:600;"></p>
+        <button class="btn btn-purple" id="saveTrip" style="margin-top:14px;">Save This Trip</button>
+      </div>
+
+      <div id="savedTrips" style="margin-top:30px;"></div>
+    </div>
+  </section>
+
+  <div id="footer"></div>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    buildHeader("budget-planner.html");
+    buildFooter();
+
+    // Fill destination select
+    var sel = document.getElementById("destination");
+    for (var i = 0; i < DESTINATIONS.length; i++) {
+      var d = DESTINATIONS[i];
+      sel.innerHTML += '<option value="' + d.id + '">' + d.name + ', ' + d.country + '</option>';
+    }
+
+    // Daily costs by travel style
+    var DAILY_COSTS = { LOW: 60, MEDIUM: 180, HIGH: 450 };
+    var lastTotal = 0;
+    var lastDest = "";
+
+    document.getElementById("budgetForm").onsubmit = function (e) {
+      e.preventDefault();
+      var destId = document.getElementById("destination").value;
+      var days = parseInt(document.getElementById("days").value);
+      var travelers = parseInt(document.getElementById("travelers").value);
+      var style = document.getElementById("style").value;
+      var myBudget = parseFloat(document.getElementById("myBudget").value);
+
+      var perDay = DAILY_COSTS[style];
+      var total = perDay * days * travelers;
+      lastTotal = total;
+      lastDest = sel.options[sel.selectedIndex].text;
+
+      document.getElementById("totalCost").textContent = "$" + total.toLocaleString();
+      document.getElementById("breakdown").textContent =
+        "$" + perDay + " per person per day × " + days + " days × " + travelers + " travelers";
+
+      // Progress bar vs user budget
+      if (!isNaN(myBudget) && myBudget > 0) {
+        var pct = Math.min(100, Math.round((total / myBudget) * 100));
+        document.getElementById("progressWrap").style.display = "block";
+        document.getElementById("progressBar").style.width = pct + "%";
+        var msg;
+        if (total <= myBudget) msg = "Within budget! ($" + (myBudget - total).toLocaleString() + " left)";
+        else msg = "Over budget by $" + (total - myBudget).toLocaleString();
+        document.getElementById("progressMsg").textContent = msg;
+      } else {
+        document.getElementById("progressWrap").style.display = "none";
+        document.getElementById("progressMsg").textContent = "";
+      }
+
+      document.getElementById("resultBox").style.display = "block";
+    };
+
+    document.getElementById("saveTrip").onclick = function () {
+      var trips = loadData("travelnest_trips", []);
+      trips.push({ destination: lastDest, total: lastTotal, date: new Date().toLocaleDateString() });
+      saveData("travelnest_trips", trips);
+      renderSavedTrips();
+      alert("Trip saved!");
+    };
+
+    function renderSavedTrips() {
+      var trips = loadData("travelnest_trips", []);
+      if (trips.length === 0) {
+        document.getElementById("savedTrips").innerHTML = "";
+        return;
+      }
+      var html = '<h3 style="margin-bottom:14px;">Saved Trips</h3>';
+      for (var i = 0; i < trips.length; i++) {
+        var t = trips[i];
+        html += '<div style="background:white;padding:14px;border:1px solid #eee;border-radius:8px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">'
+          + '<div><strong>' + t.destination + '</strong><br><small style="color:#666;">Saved ' + t.date + '</small></div>'
+          + '<div style="color:#6d28d9;font-weight:700;">$' + t.total.toLocaleString() + '</div>'
+          + '</div>';
+      }
+      html += '<button class="btn" style="background:#fee;color:#c00;margin-top:8px;" onclick="clearTrips()">Clear All</button>';
+      document.getElementById("savedTrips").innerHTML = html;
+    }
+    function clearTrips() {
+      saveData("travelnest_trips", []);
+      renderSavedTrips();
+    }
+    renderSavedTrips();
+  </script>
+</body>
+</html>
