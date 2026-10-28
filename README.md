@@ -1,13 +1,6 @@
 # TravelNest
 
-A simple travel discovery and planning website built with plain **HTML, CSS, and JavaScript** — perfect for a first-year web project.
-
-## How to run
-
-1. Unzip the folder.
-2. Double-click `index.html` to open it in your web browser.
-   (Or right-click → Open With → your browser.)
-3. That's it! No installation, no servers, no build steps.
+A simple travel discovery and planning website built with plain **HTML, CSS, and JavaScript**, which is perfect for a first-year web project.
 
 ## Project structure
 
@@ -40,8 +33,8 @@ travelnest/
 
 ## What I used
 
-- **HTML** — semantic tags, forms, tables
-- **CSS** — flexbox, grid, media queries, gradients, transitions
-- **JavaScript** — DOM manipulation, event listeners, arrays, loops, `localStorage`, simple functions
+- **HTML**: semantic tags, forms, tables
+- **CSS**: flexbox, grid, media queries, gradients, transitions
+- **JavaScript**: DOM manipulation, event listeners, arrays, loops, `localStorage`, simple functions
 
 All saved data (wishlist, trips, feedback) lives in your browser's `localStorage`, so nothing is sent to a server.
